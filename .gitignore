@@ -1,0 +1,13 @@
+# Rust / Tauri build output
+src-tauri/target/
+
+# Release files go to GitHub Releases, not the repo
+dist/
+*.exe
+*.zip
+
+# Player data (portable mode)
+KeykusData/
+
+.DS_Store
+Thumbs.db

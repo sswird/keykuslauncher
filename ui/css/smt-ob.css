@@ -1,0 +1,119 @@
+/* First run, after ShowMyTemps' setup window: the brand at top left, "skip" at top right, the step at left with a
+   small accent tag over its title, a framed preview at right, and a bar at the bottom with step dots, Back and Next. */
+.ob { position: fixed; inset: 0; z-index: 65; display: flex; flex-direction: column; padding: 0; overflow: hidden; color: var(--text); background: var(--bg); }
+.ob-bg { display: none; }
+
+.ob-top { display: flex; align-items: center; justify-content: space-between; height: 66px; margin: 0; padding: 0 calc(46px * 3 + 12px) 0 40px; }
+.ob-brand { display: flex; align-items: center; gap: 9px; font: 600 13px var(--body); letter-spacing: 0; }
+.ob-skip { height: 30px; padding: 0 10px; color: var(--muted); font-size: 12.5px; border-radius: 7px; }
+.ob-skip:hover { color: var(--text); background: var(--field-hover); }
+
+.ob-body { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) minmax(260px, 38%); gap: 36px; min-height: 0; padding: 0 40px; }
+.ob.solo .ob-body { grid-template-columns: minmax(0, 1fr) 0; gap: 0; }
+.ob-main { position: relative; display: grid; min-height: 0; }
+.ob-step { position: relative; inset: auto; grid-area: 1 / 1; display: flex; flex-direction: column; align-items: stretch; justify-content: safe center; max-width: 560px; padding: 4px 2px 12px; overflow-y: auto; scrollbar-width: none; }
+.ob-step > * { flex: none; animation: ob-in calc(460ms * var(--sp)) var(--ease) calc(40ms + var(--i, 0) * 40ms * var(--sp)) backwards; }
+@keyframes ob-in { from { opacity: 0; transform: translate(var(--dx, 28px), 10px); } }
+.ob-step.out { animation: ob-out calc(200ms * var(--sp)) ease-in forwards; }
+.ob-step.out > * { animation: none; }
+@keyframes ob-out { to { opacity: 0; transform: translate(var(--dx, -44px), 0); } }
+
+/* Heading */
+.ob-head { margin-bottom: 20px; }
+.ob-tag-line { display: block; margin-bottom: 6px; color: var(--accent); font: 600 11px var(--body); letter-spacing: .1em; text-transform: uppercase; }
+.ob-step h1, .ob-head h1 { margin: 0 0 6px; color: var(--text); font-size: 23px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.ob-head p { color: var(--muted); font-size: 13.5px; }
+.ob-label { margin: 16px 0 8px; color: var(--muted); font: 600 11px var(--body); letter-spacing: .09em; text-transform: uppercase; }
+.ob-label:first-of-type { margin-top: 0; }
+
+/* Welcome: the mark drawing itself, a big hello and the four things we'll set */
+.ob-welcome { align-items: center; max-width: none; text-align: center; }
+.ob-mark { margin-bottom: 26px; }
+.ob-mark path { stroke-dasharray: 18; stroke-dashoffset: 18; animation: ob-draw calc(560ms * var(--sp)) cubic-bezier(.3, 1.4, .5, 1) forwards; }
+.ob-mark path:nth-child(1) { animation-delay: calc(260ms * var(--sp)); }
+.ob-mark path:nth-child(2) { animation-delay: calc(355ms * var(--sp)); }
+.ob-mark path:nth-child(3) { animation-delay: calc(450ms * var(--sp)); }
+@keyframes ob-draw { to { stroke-dashoffset: 0; } }
+:root[data-motion=off] .ob-mark path { stroke-dashoffset: 0; }
+.ob-welcome h1 { font-size: 27px; }
+.ob-welcome p { margin-bottom: 4px; color: var(--muted); font-size: 14px; }
+.ob-welcome small { color: var(--faint); font-size: 12.5px; }
+.ob-summary { display: flex; justify-content: center; gap: 26px; margin-top: 38px; }
+.ob-summary span { display: flex; flex-direction: column; align-items: center; gap: 9px; width: 78px; color: var(--muted); font-size: 12.5px; }
+.ob-summary i { display: grid; place-items: center; width: 52px; height: 52px; color: var(--text); background: var(--card); border-radius: 12px; box-shadow: var(--ring); }
+.ob-summary span:nth-child(4) i { color: var(--accent); }
+
+/* Name */
+.ob-card { padding: 14px; background: var(--card); border-radius: var(--rad-l); box-shadow: var(--ring); }
+.ob-row-label { display: block; margin-bottom: 8px; color: var(--text); font-size: 13px; }
+.ob-name { display: flex; align-items: center; gap: 4px; max-width: none; height: 40px; padding: 0 5px 0 12px; background: var(--field); border-radius: var(--rad-s); box-shadow: inset 0 0 0 1px var(--edge); }
+.ob-name:focus-within { background: var(--field); box-shadow: inset 0 0 0 1px var(--accent); }
+.ob-name input { flex: 1; min-width: 0; height: 100%; color: var(--text); font: 600 15px var(--body); letter-spacing: 0; background: none; border: 0; outline: none; }
+.ob-name input::placeholder { color: var(--faint); font-weight: 400; }
+.ob-name .icon-btn { width: 30px; height: 30px; color: var(--muted); }
+.ob-name .icon-btn:hover { color: var(--text); background: var(--field-hover); }
+.ob-hint { margin-top: 8px; color: var(--faint); font-size: 12px; }
+.ob-hint.bad { color: var(--danger); }
+
+/* Look */
+.ob-step .themes { width: 100%; margin: 0; }
+.ob-step .theme { color: var(--text); }
+.ob-step .theme-prev { height: 34px; }
+.ob-step .seg { align-self: flex-start; }
+.ob-step .swatches { margin: 0; }
+
+/* Start: a card of rows, as ShowMyTemps lists its choices */
+.ob-choices { display: flex; flex-direction: column; gap: 0; padding: 4px; background: var(--card); border-radius: var(--rad-l); box-shadow: var(--ring); }
+.ob-choice { flex-direction: row; align-items: center; gap: 12px; padding: 9px 10px; color: var(--text); text-align: left; background: none; border-radius: var(--rad-s); box-shadow: none; }
+.ob-choice + .ob-choice { box-shadow: 0 -1px 0 var(--line-soft); }
+.ob-choice:hover:not(:disabled) { transform: none; background: var(--field); box-shadow: none; }
+.ob-choice:hover:not(:disabled) + .ob-choice { box-shadow: none; }
+.ob-choice:active:not(:disabled) { transform: none; background: var(--field-hover); }
+.ob-choice .tile { width: 34px; height: 34px; color: var(--accent); background: var(--accent-soft); border-radius: var(--rad); box-shadow: none; }
+.ob-choice:hover:not(:disabled) .tile, .ob-choice.busy .tile { color: var(--on-accent); background: var(--accent); }
+.ob-choice .body { flex: 1; min-width: 0; }
+.ob-choice b { display: block; font-size: 13px; font-weight: 600; }
+.ob-choice small { display: block; margin-top: 1px; color: var(--muted); font-size: 12px; }
+.ob-choice > .i { display: block; color: var(--faint); }
+.ob-tour { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 10px 0 0; padding: 10px 14px; color: var(--text); background: var(--card); border-radius: var(--rad-l); box-shadow: var(--ring); }
+.ob-tour b { display: block; font-size: 13px; font-weight: 400; }
+.ob-tour small { color: var(--muted); font-size: 12px; }
+.ob .switch { background: var(--field); }
+.ob .switch.on { background: var(--accent); }
+
+/* Preview column */
+.ob-stage { display: flex; flex-direction: column; align-items: stretch; justify-items: stretch; min-height: 0; padding-bottom: 12px; transition: opacity var(--t2); }
+.ob.solo .ob-stage { visibility: hidden; opacity: 0; }
+.ob-stage-label { margin: 0 0 9px 1px; color: var(--muted); font: 600 11px var(--body); letter-spacing: .1em; text-transform: uppercase; }
+.ob-frame { position: relative; display: grid; flex: 1; place-items: center; min-height: 0; overflow: hidden; background: radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--accent) 10%, var(--card)), var(--card)); border-radius: var(--rad-l); box-shadow: var(--ring); }
+.ob-frame > * { animation: fade calc(320ms * var(--sp)) ease backwards; }
+.ob-status { margin: 7px 0 0 1px; color: var(--faint); font-size: 11.5px; }
+.ob-hero { display: flex; flex-direction: column; align-items: center; }
+.ob-hero::before { display: none; }
+.ob-tag { height: auto; margin-bottom: -2px; padding: 3px 9px; line-height: 1.4; backdrop-filter: none; color: var(--text); font-size: 12px; font-weight: 600; background: var(--field); border-radius: var(--rad-s); box-shadow: inset 0 0 0 1px var(--edge); }
+.ob-model { width: 220px; height: min(300px, 42vh); animation: none; }
+.ob-floor { display: block; width: 120px; height: 14px; margin-top: -10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .45), transparent); }
+:root[data-theme=kar] .ob-floor { background: radial-gradient(closest-side, rgba(0, 0, 0, .18), transparent); }
+.ob-preview { width: min(300px, 90%); }
+.ob-preview .mini-app { height: 190px; }
+
+/* Bottom bar */
+.ob-foot { display: flex; align-items: center; gap: 16px; height: 78px; padding: 0 40px; border-top: 1px solid color-mix(in srgb, var(--edge) 70%, transparent); }
+.ob-dots { display: flex; align-items: center; gap: 6px; }
+.ob-dots i { width: 6px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 45%, transparent); transition: width calc(420ms * var(--sp)) var(--ease), background calc(420ms * var(--sp)) var(--ease); }
+.ob-dots i.done { background: color-mix(in srgb, var(--accent) 55%, transparent); }
+.ob-dots i.on { width: 22px; background: var(--accent); }
+.ob-version { flex: 1; color: var(--faint); font-size: 11.5px; text-align: center; }
+.ob-acts { display: flex; gap: 10px; }
+.ob-acts .btn { min-width: 120px; }
+.ob .btn.ghosty { min-width: 92px; color: var(--muted); background: none; box-shadow: none; }
+.ob .btn.ghosty:hover { color: var(--text); background: var(--field-hover); }
+.ob .btn:not(.primary):not(.ghosty) { color: var(--text); background: var(--field); box-shadow: inset 0 0 0 1px var(--edge); }
+.ob .btn:not(.primary):not(.ghosty):hover { background: var(--field-hover); }
+
+body:has(.ob) .titlebar { visibility: hidden; }
+body:has(.ob) .win { visibility: visible; }
+body:has(.ob) #palette-btn, body:has(.ob) #side-btn { display: none; }
+
+@media (max-width: 860px) { .ob-body { grid-template-columns: minmax(0, 1fr) 0; gap: 0; } .ob-stage { display: none; } .ob-summary { gap: 12px; } }
+@media (max-height: 640px) { .ob-top { height: 54px; } .ob-foot { height: 64px; } .ob-head { margin-bottom: 14px; } .ob-mark { margin-bottom: 16px; } .ob-mark svg { width: 72px; height: 72px; } .ob-summary { margin-top: 24px; } .ob-label { margin-top: 12px; } .ob-step .theme-prev { height: 26px; } }

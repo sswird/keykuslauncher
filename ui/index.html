@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>Keykus Launcher</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/shell.css" />
+  <link rel="stylesheet" href="css/controls.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/more.css" />
+  <link rel="stylesheet" href="css/smt.css" />
+  <link rel="stylesheet" href="css/smt-ob.css" />
+</head>
+<body>
+  <div id="splash" aria-hidden="true"><div class="sp-box">
+    <svg class="logo-mark" width="64" height="64" viewBox="0 0 32 32"><rect x=".5" y=".5" width="31" height="31" rx="7.6" fill="#1e1e21" stroke="#fff" stroke-opacity=".13"/><g fill="none" stroke-width="3.6" stroke-linecap="round"><path class="sp-k1" d="M11 8.6v14.8" stroke="#ece9e4"/><path class="sp-k2" d="M21.4 8.6 13.4 16.1" stroke="#ece9e4"/><path class="sp-k3" d="M14.6 15.2 21.8 23.4" stroke="var(--accent)"/></g></svg>
+    <b>Keykus</b><i class="sp-bar"></i>
+  </div></div>
+  <div id="backdrop" aria-hidden="true"></div>
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="tb-brand" id="tb-brand" data-tauri-drag-region></div>
+    <nav class="rail" id="rail" aria-label="Sayfalar"></nav>
+    <div class="tb-read" id="tb-read" data-tauri-drag-region></div>
+    <div class="tb-progress-slot" id="tb-progress"></div>
+    <div class="tb-actions" id="tb-actions"></div>
+    <div class="win">
+      <button data-a="toggleSide" aria-label="Bilgi paneli" title="Bilgi paneli" id="side-btn"></button>
+      <button data-a="openPalette" aria-label="Komutlar (Ctrl+K)" title="Komutlar (Ctrl+K)" id="palette-btn"></button>
+      <button data-a="winMin" aria-label="Küçült" id="w-min"></button>
+      <button data-a="winMax" aria-label="Büyüt" id="w-max"></button>
+      <button data-a="winClose" aria-label="Kapat" class="close" id="w-close"></button>
+    </div>
+  </header>
+  <main id="view"></main>
+  <aside class="side" id="side" aria-label="Bilgi paneli"></aside>
+  <div class="status" id="status" hidden>
+    <div class="status-row"><span id="status-text"></span><span id="status-num"></span></div>
+    <div class="track"><div class="fill" id="status-fill"></div></div>
+  </div>
+  <aside class="console" id="console" hidden></aside>
+  <div id="overlay"></div>
+  <div id="detail"></div>
+  <div id="crash"></div>
+  <div id="dialog"></div>
+  <div id="lightbox"></div>
+  <div id="onboard"></div>
+  <div id="palette"></div>
+  <div id="tour"></div>
+  <div id="toasts"></div>
+  <div class="tipbox" id="tipbox" hidden></div>
+  <div class="drop" id="drop" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
